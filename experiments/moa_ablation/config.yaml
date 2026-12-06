@@ -1,0 +1,23 @@
+# Paths are read from the environment so no local path is committed:
+#   MOA_BASE_MODEL  = Qwen/Qwen3-1.7B snapshot dir (revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, same as the adapters' base)
+#   MOA_LORA_CLOSE  = sft/lora_qwen3_1.7b_close  (deployed adapter: dense observations + close flag, 679 turns)
+#   MOA_LORA_684    = sft/lora_qwen3_1.7b        (the adapter behind the portfolio's 76.9% -> 99.3%, 684 turns)
+seed: 42
+decoding: {do_sample: false, max_new_tokens: 128, thinking: false}   # QwenToolController defaults
+max_steps: 12                                                          # agent_v5.run
+precision: bf16 on Apple MPS for every model group (same base checkpoint, tokenizer, engine)
+guards:
+  deployed: DEFAULT_GUARDS + dense      # what demo_v5 runs (bge-m3 search, dense support fallback)
+  reproduce_coll27: DEFAULT_GUARDS      # the 2026-11-02 collected-27 run
+groups:
+  A: {model: base, personalization: off}
+  B: {model: lora, personalization: off}
+  C: {model: base, personalization: on}
+  D: {model: lora, personalization: on}
+  E: {model: rule, personalization: off}      # baseline, not part of the 2x2 effects
+  C_conflict: {model: base, personalization: conflict}   # RQ4: every learned note / page rule points at a wrong folder
+  D_conflict: {model: lora, personalization: conflict}
+sets:
+  pers: data/personalization.json   # 5 synthetic users x 20 queries
+  coll27: file-lifecycle-agent/sft/split.json:eval
+  test75: file-lifecycle-agent/sft/test_split.json:test

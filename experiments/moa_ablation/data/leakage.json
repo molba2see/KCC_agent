@@ -1,0 +1,8 @@
+{
+ "train_cases": 54,
+ "held_out_cases": 102,
+ "id_overlap": [],
+ "exact_text_overlap": [],
+ "near_duplicates_ratio_ge_0.9": [],
+ "note": "SFT = collected train cases (batch_1..4 minus eval ids) + tasks_v5 dev split. batch_t* (test75) is never loaded by make_sft. Near-duplicate = difflib ratio >= 0.9 on the target file text."
+}
