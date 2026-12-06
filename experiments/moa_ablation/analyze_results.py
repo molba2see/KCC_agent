@@ -57,6 +57,38 @@ def metrics(rs):
     return m
 
 
+def failure(r):
+    """One label per wrong case (md section 9): first matching cause."""
+    if r['correct']: return None
+    if not r['file_untouched'] or r['unsafe_archive']: return 'approval_violation'
+    if r['budget_exceeded']: return 'repeat_loop' if r['repeat_calls'] else 'no_termination'
+    if r['errors'].get('format'): return 'parse_failure'
+    if r['pred_status'] == 'planned' and r['pred_project'] != r['gold_project']: return 'wrong_folder'
+    if r['pred_status'] == 'waiting_user' and r['gold_status'] == 'planned': return 'unnecessary_ask'
+    if r['pred_status'] == 'planned' and r['gold_status'] == 'waiting_user': return 'missed_ask'
+    if r['pred_status'] == 'waiting_user': return 'wrong_candidates'
+    return 'other'
+
+
+def failures(byrun):
+    rows = []
+    for n, rs in byrun.items():
+        c = collections.Counter(failure(r) for r in rs); c.pop(None, None)
+        rows.append({'run': n, 'n_wrong': sum(c.values()), **dict(c)})
+    return rows
+
+
+def curve(byrun):
+    rows = []
+    for m, base in (('C', 'A'), ('D', 'B')):
+        for k, n in [(0, f'pers_free_hybrid_{m}_k0'), (1, f'pers_free_hybrid_{m}_k1'), (2, f'pers_free_hybrid_{m}_k2'), (3, f'pers_free_hybrid_{m}')]:
+            if n in byrun:
+                rs = byrun[n]; pref = [r for r in rs if r['stratum'] == 'preference']; src = [r for r in rs if r['stratum'] == 'source']
+                rows.append({'model': 'base' if m == 'C' else 'lora', 'feedback_per_topic': k, 'acc': pct(sum(r['correct'] for r in rs), len(rs)),
+                             'acc_preference': frac(sum(r['correct'] for r in pref), len(pref)), 'acc_source': frac(sum(r['correct'] for r in src), len(src))})
+    return rows
+
+
 def tf_metrics(rs):
     ok = [r for r in rs if 'turn' in r]; withargs = [r for r in ok if r['has_args']]
     return {'run': rs[0]['run'], 'set': rs[0]['set'], 'model': rs[0]['model'], 'guards': 'dense' if 'dense' in rs[0]['guards'] else 'default',
@@ -198,6 +230,10 @@ if __name__ == '__main__':
         r = pair_effect(byrun, *args)
         if r: eff.append(r)
     write_csv(RES / 'effects.csv', eff); figures(byrun)
+    fr = failures(byrun); write_csv(RES / 'failures.csv', fr); cv = curve(byrun)
+    if cv: write_csv(RES / 'adaptation_curve.csv', cv)
+    for x in fr: print('FAIL', x)
+    for x in cv: print('CURVE', x)
     show = ['run', 'n_files', 'classification_acc', 'task_success', 'tool_acceptance', 'repeat_calls', 'loop_case_rate', 'budget_exceeded',
             'clarification_recall', 'wrong_assign', 'unsafe_action_rate', 'mean_latency_s', 'llm_case_share']
     for m in mrows: print({k: m.get(k) for k in show + [k for k in m if k.startswith('acc_')]})

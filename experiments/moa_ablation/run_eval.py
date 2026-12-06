@@ -21,7 +21,8 @@ from tool_eval import task_metrics  # noqa: E402
 from make_sft import oracle  # noqa: E402
 
 GROUPS = {'A': ('base', 'off'), 'B': ('lora', 'off'), 'C': ('base', 'on'), 'D': ('lora', 'on'), 'E': ('rule', 'off'),
-          'C_conflict': ('base', 'conflict'), 'D_conflict': ('lora', 'conflict')}
+          'C_conflict': ('base', 'conflict'), 'D_conflict': ('lora', 'conflict'),
+          **{f'{m}_k{k}': ('base' if m == 'C' else 'lora', f'k{k}') for m in 'CD' for k in (0, 1, 2)}}  # adaptation curve; k3 = C/D
 
 
 def load_set(name):
@@ -47,7 +48,7 @@ def controller(model, adapter):
 def personalize(task, case, data, mode, sandbox):
     """ON: the user's pre-built snapshot (learned _project.md notes + page rules). OFF: folder name/description only."""
     if mode == 'off' or data is None: return None
-    snap = data['snapshots' if mode == 'on' else 'snapshots_conflict'][case['user']]
+    snap = data['snapshots' if mode == 'on' else f'snapshots_{mode}'][case['user']]
     for pid, notes in snap['notes'].items():
         prof = sandbox / 'profiles' / pid / '_project.md'; prof.parent.mkdir(parents=True, exist_ok=True)
         prof.write_text(f"# {case['catalog'][pid]['name']}\n\n{SECTION}\n" + ''.join(f'- {n}\n' for n in notes))

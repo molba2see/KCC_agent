@@ -4364,5 +4364,256 @@
     "cafe.example.com/club/board.php?id=5505": "P_COURSE"
    }
   }
+ },
+ "snapshots_k0": {
+  "u1": {
+   "notes": {},
+   "source_rules": {}
+  },
+  "u2": {
+   "notes": {},
+   "source_rules": {}
+  },
+  "u3": {
+   "notes": {},
+   "source_rules": {}
+  },
+  "u4": {
+   "notes": {},
+   "source_rules": {}
+  },
+  "u5": {
+   "notes": {},
+   "source_rules": {}
+  }
+ },
+ "snapshots_k1": {
+  "u1": {
+   "notes": {
+    "P_LIBRARY": [
+     "그래프 신경망으로 분자 물성 예측하기 메시지 패싱 정리",
+     "PPO 강화학습 로봇팔 제어 정리"
+    ],
+    "P_TEAM": [
+     "LSTM 주가 예측 베이스라인 정리"
+    ],
+    "P_COURSE": [
+     "U-Net 의료영상 분할 구조 정리"
+    ],
+    "P_STASH": [
+     "협업 필터링 행렬 분해 정리"
+    ]
+   },
+   "source_rules": {
+    "lms.example.edu/course/view.php?id=1101": "P_COURSE"
+   }
+  },
+  "u2": {
+   "notes": {
+    "P_TEAM": [
+     "그래프 신경망으로 분자 물성 예측하기 메시지 패싱 정리",
+     "도커 이미지 경량화 정리"
+    ],
+    "P_LIBRARY": [
+     "LSTM 주가 예측 베이스라인 정리"
+    ],
+    "P_COURSE": [
+     "KoBERT 리뷰 감성분석 파인튜닝 정리"
+    ],
+    "P_STASH": [
+     "재고 최적화 경제적 주문량 EOQ 정리"
+    ]
+   },
+   "source_rules": {
+    "cafe.example.com/club/board.php?id=2202": "P_TEAM"
+   }
+  },
+  "u3": {
+   "notes": {
+    "P_LIBRARY": [
+     "U-Net 의료영상 분할 구조 정리"
+    ],
+    "P_TEAM": [
+     "협업 필터링 행렬 분해 정리"
+    ],
+    "P_COURSE": [
+     "PPO 강화학습 로봇팔 제어 정리",
+     "재고 최적화 경제적 주문량 EOQ 정리"
+    ],
+    "P_STASH": [
+     "KoBERT 리뷰 감성분석 파인튜닝 정리"
+    ]
+   },
+   "source_rules": {
+    "lms.example.edu/course/view.php?id=3303": "P_COURSE"
+   }
+  },
+  "u4": {
+   "notes": {
+    "P_COURSE": [
+     "LSTM 주가 예측 베이스라인 정리"
+    ],
+    "P_TEAM": [
+     "PPO 강화학습 로봇팔 제어 정리",
+     "KoBERT 리뷰 감성분석 파인튜닝 정리"
+    ],
+    "P_LIBRARY": [
+     "도커 이미지 경량화 정리"
+    ],
+    "P_STASH": [
+     "그래프 신경망으로 분자 물성 예측하기 메시지 패싱 정리"
+    ]
+   },
+   "source_rules": {
+    "drive.example.com/folder/view.php?id=4404": "P_STASH"
+   }
+  },
+  "u5": {
+   "notes": {
+    "P_LIBRARY": [
+     "재고 최적화 경제적 주문량 EOQ 정리"
+    ],
+    "P_STASH": [
+     "도커 이미지 경량화 정리",
+     "LSTM 주가 예측 베이스라인 정리"
+    ],
+    "P_TEAM": [
+     "U-Net 의료영상 분할 구조 정리"
+    ],
+    "P_COURSE": [
+     "협업 필터링 행렬 분해 정리"
+    ]
+   },
+   "source_rules": {
+    "cafe.example.com/club/board.php?id=5505": "P_TEAM"
+   }
+  }
+ },
+ "snapshots_k2": {
+  "u1": {
+   "notes": {
+    "P_LIBRARY": [
+     "그래프 신경망으로 분자 물성 예측하기 메시지 패싱 정리",
+     "GraphSAGE 노드 임베딩 실험 로그",
+     "PPO 강화학습 로봇팔 제어 정리",
+     "MuJoCo Reacher 환경 학습 곡선 기록"
+    ],
+    "P_TEAM": [
+     "LSTM 주가 예측 베이스라인 정리",
+     "시계열 정상성 검정 ADF 메모"
+    ],
+    "P_COURSE": [
+     "U-Net 의료영상 분할 구조 정리",
+     "폐 CT 병변 분할 Dice 점수 기록"
+    ],
+    "P_STASH": [
+     "협업 필터링 행렬 분해 정리",
+     "MovieLens 추천 정확도 Recall@10 기록"
+    ]
+   },
+   "source_rules": {
+    "lms.example.edu/course/view.php?id=1101": "P_COURSE"
+   }
+  },
+  "u2": {
+   "notes": {
+    "P_TEAM": [
+     "그래프 신경망으로 분자 물성 예측하기 메시지 패싱 정리",
+     "GraphSAGE 노드 임베딩 실험 로그",
+     "도커 이미지 경량화 정리",
+     "쿠버네티스 배포 매니페스트 메모"
+    ],
+    "P_LIBRARY": [
+     "LSTM 주가 예측 베이스라인 정리",
+     "시계열 정상성 검정 ADF 메모"
+    ],
+    "P_COURSE": [
+     "KoBERT 리뷰 감성분석 파인튜닝 정리",
+     "감성 사전 기반 베이스라인 정확도 기록"
+    ],
+    "P_STASH": [
+     "재고 최적화 경제적 주문량 EOQ 정리",
+     "공급망 수요 예측 오차 기록"
+    ]
+   },
+   "source_rules": {
+    "cafe.example.com/club/board.php?id=2202": "P_TEAM"
+   }
+  },
+  "u3": {
+   "notes": {
+    "P_LIBRARY": [
+     "U-Net 의료영상 분할 구조 정리",
+     "폐 CT 병변 분할 Dice 점수 기록"
+    ],
+    "P_TEAM": [
+     "협업 필터링 행렬 분해 정리",
+     "MovieLens 추천 정확도 Recall@10 기록"
+    ],
+    "P_COURSE": [
+     "PPO 강화학습 로봇팔 제어 정리",
+     "MuJoCo Reacher 환경 학습 곡선 기록",
+     "재고 최적화 경제적 주문량 EOQ 정리",
+     "공급망 수요 예측 오차 기록"
+    ],
+    "P_STASH": [
+     "KoBERT 리뷰 감성분석 파인튜닝 정리",
+     "감성 사전 기반 베이스라인 정확도 기록"
+    ]
+   },
+   "source_rules": {
+    "lms.example.edu/course/view.php?id=3303": "P_COURSE"
+   }
+  },
+  "u4": {
+   "notes": {
+    "P_COURSE": [
+     "LSTM 주가 예측 베이스라인 정리",
+     "시계열 정상성 검정 ADF 메모"
+    ],
+    "P_TEAM": [
+     "PPO 강화학습 로봇팔 제어 정리",
+     "MuJoCo Reacher 환경 학습 곡선 기록",
+     "KoBERT 리뷰 감성분석 파인튜닝 정리",
+     "감성 사전 기반 베이스라인 정확도 기록"
+    ],
+    "P_LIBRARY": [
+     "도커 이미지 경량화 정리",
+     "쿠버네티스 배포 매니페스트 메모"
+    ],
+    "P_STASH": [
+     "그래프 신경망으로 분자 물성 예측하기 메시지 패싱 정리",
+     "GraphSAGE 노드 임베딩 실험 로그"
+    ]
+   },
+   "source_rules": {
+    "drive.example.com/folder/view.php?id=4404": "P_STASH"
+   }
+  },
+  "u5": {
+   "notes": {
+    "P_LIBRARY": [
+     "재고 최적화 경제적 주문량 EOQ 정리",
+     "공급망 수요 예측 오차 기록"
+    ],
+    "P_STASH": [
+     "도커 이미지 경량화 정리",
+     "쿠버네티스 배포 매니페스트 메모",
+     "LSTM 주가 예측 베이스라인 정리",
+     "시계열 정상성 검정 ADF 메모"
+    ],
+    "P_TEAM": [
+     "U-Net 의료영상 분할 구조 정리",
+     "폐 CT 병변 분할 Dice 점수 기록"
+    ],
+    "P_COURSE": [
+     "협업 필터링 행렬 분해 정리",
+     "MovieLens 추천 정확도 Recall@10 기록"
+    ]
+   },
+   "source_rules": {
+    "cafe.example.com/club/board.php?id=5505": "P_TEAM"
+   }
+  }
  }
 }

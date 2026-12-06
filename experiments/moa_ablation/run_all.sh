@@ -7,6 +7,8 @@ R --set pers --group E
 for g in A B C D; do R --set pers --group $g --mode hybrid; done
 for g in A B C D; do R --set pers --group $g --mode model; done
 for g in C_conflict D_conflict; do R --set pers --group $g --mode hybrid; done
+# Adaptation curve: 0/1/2 past filings per topic (3 = groups C/D)
+for m in C D; do for k in 0 1 2; do R --set pers --group ${m}_k$k --mode hybrid; done; done
 # Reproduction of portfolio numbers
 R --set coll27 --group A --mode model --guards reproduce
 R --set coll27 --group B --mode model --guards reproduce --adapter 684

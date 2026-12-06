@@ -106,11 +106,13 @@ def snapshot(uid, mode='normal'):
     notes = collections.defaultdict(list)
     for topic, pid in prefs.items():
         if mode == 'conflict': pid = folders[(folders.index(pid) + 1) % len(folders)]
-        for i, text in enumerate(TOPICS[topic]['support']):
+        # mode 'k<N>': only the first N past filings per topic (adaptation curve); query set stays fixed
+        k = int(mode[1:]) if mode.startswith('k') else None
+        for i, text in enumerate(TOPICS[topic]['support'][:k]):
             notes[pid].append(rule_note(f'{topic}_{i}.txt', text))
     page, pid = PAGES[uid]
     if mode == 'conflict': pid = folders[(folders.index(pid) + 1) % len(folders)]
-    return {'notes': dict(notes), 'source_rules': {page: pid}}
+    return {'notes': dict(notes), 'source_rules': {} if mode == 'k0' else {page: pid}}  # k0: no feedback yet, no page rule
 
 
 def case(uid, cid, stratum, text, gold, source=None):
@@ -186,7 +188,8 @@ if __name__ == '__main__':
     probs = checks(cases, snaps)
     if probs: print('\n'.join(probs)); sys.exit(1)
     (data / 'personalization.json').write_text(json.dumps({'cases': cases, 'snapshots': snaps,
-        'snapshots_conflict': {u: snapshot(u, 'conflict') for u in USERS}}, ensure_ascii=False, indent=1))
+        'snapshots_conflict': {u: snapshot(u, 'conflict') for u in USERS},
+        **{f'snapshots_k{k}': {u: snapshot(u, f'k{k}') for u in USERS} for k in (0, 1, 2)}}, ensure_ascii=False, indent=1))
     strata = collections.Counter((c['user'], c['stratum']) for c in cases)
     manifest = {'n_cases': len(cases), 'users': len(USERS), 'per_user': len(cases) // len(USERS),
                 'strata': dict(collections.Counter(c['stratum'] for c in cases)),
