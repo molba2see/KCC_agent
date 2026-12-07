@@ -1,0 +1,7 @@
+run,set,model,guards,trajectories,oracle_rejected,turns,next_tool_acc,arg_acc,arg_denominator_turns,tf_acceptance,format_errors,mean_ms
+coll27_tf_hybrid_A,coll27,Qwen3-1.7B base,dense,27,0,152,75.0,53.0,83,92.8,0,850
+coll27_tf_hybrid_A_reproduce,coll27,Qwen3-1.7B base,default,27,0,152,76.3,55.4,83,97.4,0,815
+coll27_tf_hybrid_B,coll27,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),dense,27,0,152,96.7,92.8,83,98.0,0,1922
+coll27_tf_hybrid_B_684_reproduce,coll27,Qwen3-1.7B+LoRA(lora_qwen3_1.7b),default,27,0,152,99.3,92.8,83,99.3,0,1780
+test75_tf_hybrid_A,test75,Qwen3-1.7B base,dense,61,14,329,73.3,49.1,175,88.1,7,873
+test75_tf_hybrid_B,test75,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),dense,61,14,329,96.7,91.4,175,97.6,0,1897
