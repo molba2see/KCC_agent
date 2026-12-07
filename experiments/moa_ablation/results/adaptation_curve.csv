@@ -1,0 +1,9 @@
+model,feedback_per_topic,acc,acc_preference,acc_source
+base,0,22.0,0/50,0/15
+base,1,39.0,2/50,15/15
+base,2,42.0,5/50,15/15
+base,3,41.0,4/50,15/15
+lora,0,35.0,0/50,0/15
+lora,1,53.0,3/50,15/15
+lora,2,52.0,2/50,15/15
+lora,3,53.0,3/50,15/15

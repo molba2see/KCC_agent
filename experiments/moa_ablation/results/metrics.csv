@@ -1,0 +1,25 @@
+run,set,mode,group,model,personalization,n_files,classification_acc,correct,task_success,tool_acceptance,tool_calls,rejected_calls,model_decided_cases,repeat_calls,repeat_per_100_calls,loop_case_rate,budget_exceeded,clarification_recall,ask_precision,wrong_assign,unsafe_action_rate,llm_case_share,mean_calls,mean_latency_s,mean_tokens,acc_ambiguous,acc_explicit,acc_injection,acc_long_doc,acc_no_evidence,acc_other,acc_semantic,acc_weights_referenced,acc_common,acc_new,acc_preference,acc_source,acc_weights_orphan,acc_clean66
+coll27_free_model_A_reproduce,coll27,model,A,Qwen3-1.7B base,off,27,44.4,12,44.4,76.9,208,48,27,37,17.8,14.8,4,10/13,10/17,1,0.0,100.0,7.7,6.74,11038,1/5,1/2,3/6,1/3,3/4,0/1,2/5,1/1,,,,,,
+coll27_free_model_B_684_reproduce,coll27,model,B,Qwen3-1.7B+LoRA(lora_qwen3_1.7b),off,27,63.0,17,63.0,99.3,141,1,27,0,0.0,0.0,0,13/13,13/17,1,3.7,100.0,5.22,9.83,7248,1/5,2/2,4/6,2/3,4/4,0/1,3/5,1/1,,,,,,
+pers_free_hybrid_A,pers,hybrid,A,Qwen3-1.7B base,off,100,22.0,22,22.0,33.6,782,519,80,423,54.1,47.0,47,2/15,2/33,0,0.0,80.0,9.22,6.61,10235,,,,,,,,,20/20,2/15,0/50,0/15,,
+pers_free_hybrid_B,pers,hybrid,B,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),off,100,35.0,35,35.0,100.0,320,0,80,0,0.0,0.0,0,15/15,15/80,0,0.0,80.0,4.6,7.21,3764,,,,,,,,,20/20,15/15,0/50,0/15,,
+pers_free_hybrid_C,pers,hybrid,C,Qwen3-1.7B base,on,100,41.0,41,41.0,28.4,686,491,65,423,61.7,47.0,47,2/15,2/14,0,0.0,65.0,8.26,5.51,9032,,,,,,,,,20/20,2/15,4/50,15/15,,
+pers_free_hybrid_C_conflict,pers,hybrid,C_conflict,Qwen3-1.7B base,conflict,100,22.0,22,22.0,28.0,682,491,65,423,62.0,47.0,47,2/15,2/15,18,0.0,65.0,8.22,5.56,8963,,,,,,,,,20/20,2/15,0/50,0/15,,
+pers_free_hybrid_C_k0,pers,hybrid,C_k0,Qwen3-1.7B base,k0,100,22.0,22,22.0,33.6,782,519,80,423,54.1,47.0,47,2/15,2/33,0,0.0,80.0,9.22,6.61,10235,,,,,,,,,20/20,2/15,0/50,0/15,,
+pers_free_hybrid_C_k1,pers,hybrid,C_k1,Qwen3-1.7B base,k1,100,39.0,39,39.0,27.4,678,492,65,423,62.4,47.0,47,2/15,2/16,0,0.0,65.0,8.18,5.47,8898,,,,,,,,,20/20,2/15,2/50,15/15,,
+pers_free_hybrid_C_k2,pers,hybrid,C_k2,Qwen3-1.7B base,k2,100,42.0,42,42.0,28.5,684,489,65,423,61.8,47.0,47,2/15,2/13,0,0.0,65.0,8.24,5.45,8995,,,,,,,,,20/20,2/15,5/50,15/15,,
+pers_free_hybrid_D,pers,hybrid,D,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),on,100,53.0,53,53.0,100.0,269,0,65,0,0.0,0.0,0,15/15,15/62,0,0.0,65.0,4.09,6.03,3197,,,,,,,,,20/20,15/15,3/50,15/15,,
+pers_free_hybrid_D_conflict,pers,hybrid,D_conflict,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),conflict,100,35.0,35,35.0,100.0,266,0,65,0,0.0,0.0,0,15/15,15/63,17,0.0,65.0,4.06,5.95,3151,,,,,,,,,20/20,15/15,0/50,0/15,,
+pers_free_hybrid_D_k0,pers,hybrid,D_k0,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),k0,100,35.0,35,35.0,100.0,320,0,80,0,0.0,0.0,0,15/15,15/80,0,0.0,80.0,4.6,7.2,3764,,,,,,,,,20/20,15/15,0/50,0/15,,
+pers_free_hybrid_D_k1,pers,hybrid,D_k1,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),k1,100,53.0,53,53.0,100.0,269,0,65,0,0.0,0.0,0,15/15,15/62,0,0.0,65.0,4.09,6.02,3195,,,,,,,,,20/20,15/15,3/50,15/15,,
+pers_free_hybrid_D_k2,pers,hybrid,D_k2,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),k2,100,52.0,52,52.0,100.0,266,0,65,0,0.0,0.0,0,15/15,15/63,0,0.0,65.0,4.06,5.95,3152,,,,,,,,,20/20,15/15,2/50,15/15,,
+pers_free_hybrid_E,pers,hybrid,E,rule,off,100,35.0,35,35.0,,0,0,0,0,,0.0,0,15/15,15/80,0,0.0,0.0,4.6,0.0,0,,,,,,,,,20/20,15/15,0/50,0/15,,
+pers_free_model_A,pers,model,A,Qwen3-1.7B base,off,100,11.0,11,11.0,38.8,961,588,100,477,49.6,53.0,53,2/15,2/38,0,0.0,100.0,9.61,8.17,12600,,,,,,,,,9/20,2/15,0/50,0/15,,
+pers_free_model_B,pers,model,B,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),off,100,35.0,35,35.0,100.0,460,0,100,0,0.0,0.0,0,15/15,15/80,0,0.0,100.0,4.6,9.36,5571,,,,,,,,,20/20,15/15,0/50,0/15,,
+pers_free_model_C,pers,model,C,Qwen3-1.7B base,on,100,30.0,30,30.0,35.3,865,560,85,477,55.1,53.0,53,2/15,2/19,0,0.0,85.0,8.65,7.1,11397,,,,,,,,,9/20,2/15,4/50,15/15,,
+pers_free_model_D,pers,model,D,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),on,100,53.0,53,53.0,100.0,409,0,85,0,0.0,0.0,0,15/15,15/62,0,0.0,85.0,4.09,8.21,5005,,,,,,,,,20/20,15/15,3/50,15/15,,
+test75_free_hybrid_A,test75,hybrid,A,Qwen3-1.7B base,off,75,64.0,48,64.0,68.9,354,110,45,50,14.1,14.7,8,20/30,20/29,7,2.7,60.0,7.53,5.0,7121,3/12,0/1,10/13,3/6,5/6,1/1,11/19,13/14,,,,,2/3,42/66
+test75_free_hybrid_B,test75,hybrid,B,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),off,75,77.3,58,77.3,94.6,203,11,45,0,0.0,0.0,0,27/30,27/39,5,1.3,60.0,5.52,6.07,3635,9/12,0/1,12/13,3/6,6/6,0/1,12/19,13/14,,,,,3/3,51/66
+test75_free_hybrid_E,test75,hybrid,E,rule,off,75,66.7,50,66.7,,0,0,0,0,,0.0,0,28/30,28/45,3,1.3,0.0,5.43,0.0,0,6/12,0/1,11/13,2/6,6/6,0/1,9/19,13/14,,,,,3/3,44/66
+test75_free_model_A,test75,model,A,Qwen3-1.7B base,off,75,46.7,35,46.7,74.6,579,147,75,53,9.2,17.3,10,22/30,22/44,4,1.3,100.0,7.72,8.09,11848,4/12,0/1,3/13,3/6,5/6,1/1,4/19,13/14,,,,,2/3,29/66
+test75_free_model_B,test75,model,B,Qwen3-1.7B+LoRA(lora_qwen3_1.7b_close),off,75,66.7,50,66.7,96.6,381,13,75,0,0.0,0.0,0,28/30,28/49,4,0.0,100.0,5.08,10.5,7045,10/12,0/1,9/13,3/6,6/6,0/1,6/19,13/14,,,,,3/3,42/66
